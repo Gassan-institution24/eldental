@@ -1,7 +1,7 @@
-# ElDental — Module: Scheduling & Appointments
+# Dentrue — Module: Scheduling & Appointments
 
 > Replaces Hakeemna's `appointment_config` + pre-generated empty appointment documents + work-group calendars.
-> In ElDental, **an appointment is only created when someone books.** Free slots are **computed on demand**.
+> In Dentrue, **an appointment is only created when someone books.** Free slots are **computed on demand**.
 
 ---
 
@@ -142,7 +142,7 @@ It updates live via `appointment:changed`. The board replaces Hakeemna's `entran
 - A dentist with `own` scope sees only their own column by default.
 
 ## 10. Hakeemna Parity Checklist
-| Hakeemna feature | ElDental equivalent |
+| Hakeemna feature | Dentrue equivalent |
 |---|---|
 | `appointment_config` + `config_frequency` pre-generation cron | `dentistSchedules` + on-demand availability (no cron) |
 | `work_group` on appointment | `dentistId` (+ `chairId`, `assistantIds`) |

@@ -1,4 +1,4 @@
-# ElDental — Coding Standards
+# Dentrue — Coding Standards
 
 ---
 

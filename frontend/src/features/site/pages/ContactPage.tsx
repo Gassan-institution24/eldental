@@ -72,7 +72,7 @@ export function ContactPage() {
     {
       icon: <Mail size={20} />,
       label: t('contact.emailLabel'),
-      value: 'hello@eldental.app',
+      value: 'hello@dentrue.app',
       ltr: true,
     },
     {

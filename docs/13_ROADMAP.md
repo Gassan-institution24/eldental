@@ -1,4 +1,4 @@
-# ElDental — Build Roadmap
+# Dentrue — Build Roadmap
 
 > Build strictly in order. Each phase ends with:
 > - lint, typecheck and tests green in both apps;

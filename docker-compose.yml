@@ -1,9 +1,9 @@
-# Local development infrastructure for ElDental.
+# Local development infrastructure for Dentrue.
 # Usage: docker compose up -d   (then run backend + frontend with npm on the host)
 services:
   mongo:
     image: mongo:7.0
-    container_name: eldental-mongo
+    container_name: dentrue-mongo
     command: ["--replSet", "rs0", "--bind_ip_all"]
     ports:
       - "27017:27017"
@@ -20,7 +20,7 @@ services:
 
   redis:
     image: redis:7.2-alpine
-    container_name: eldental-redis
+    container_name: dentrue-redis
     command: ["redis-server", "--appendonly", "yes"]
     ports:
       - "6379:6379"
@@ -30,7 +30,7 @@ services:
   mailpit:
     # Catches all dev emails — open http://localhost:8025
     image: axllent/mailpit:v1.20
-    container_name: eldental-mailpit
+    container_name: dentrue-mailpit
     ports:
       - "1025:1025"
       - "8025:8025"

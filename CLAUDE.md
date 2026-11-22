@@ -1,9 +1,9 @@
-# CLAUDE.md — ElDental
+# CLAUDE.md — Dentrue
 
 Rules for any AI-assisted session in this repository. Read this first, every session.
 
 ## What this is
-ElDental is a multi-clinic SaaS for dental clinics.
+Dentrue is a multi-clinic SaaS for dental clinics.
 - `backend/`: Node 20 + Express + TypeScript + Mongoose 8 + Zod + BullMQ/Redis + Socket.IO.
 - `frontend/`: Vite + React 18 + TypeScript + MUI v5 + TanStack Query + RHF/Zod + i18next (Arabic RTL default).
 

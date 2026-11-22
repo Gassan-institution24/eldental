@@ -1,11 +1,11 @@
-# ElDental — Module: HR & Payroll
+# Dentrue — Module: HR & Payroll
 
 > Replaces Hakeemna's engagement-based HR. In Hakeemna:
 > - salary math was done in the frontend;
 > - leave was stored as attendance rows with no approval;
 > - monthly reports were only totals.
 >
-> In ElDental, **all calculations are server-side**, leave has a workflow, and payroll posts to the ledger.
+> In Dentrue, **all calculations are server-side**, leave has a workflow, and payroll posts to the ledger.
 
 ---
 

@@ -19,7 +19,7 @@ Add a **Volume** to the app service mounted at `/data` so uploads survive redepl
 ```env
 NODE_ENV=production
 API_PREFIX=/api/v1
-APP_NAME=ElDental
+APP_NAME=Dentrue
 API_PUBLIC_URL=https://<app>
 FRONTEND_URL=https://<app>
 CORS_ORIGINS=https://<app>
@@ -29,7 +29,7 @@ TRUST_PROXY_HOPS=1
 ENABLE_API_DOCS=false
 RUN_WORKERS_IN_PROCESS=true
 
-MONGODB_URI=mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/eldental?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/dentrue?retryWrites=true&w=majority
 REDIS_URL=${{Redis.REDIS_URL}}
 
 JWT_ACCESS_SECRET=<96 hex>
@@ -59,7 +59,7 @@ SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=<user>
 SMTP_PASSWORD=<password>
-MAIL_FROM="ElDental <sender@address>"
+MAIL_FROM="Dentrue <sender@address>"
 
 STORAGE_DRIVER=local
 UPLOAD_DIR=/data/uploads
@@ -67,7 +67,7 @@ MAX_UPLOAD_MB=25
 JOFOTARA_ENABLED=false
 
 # Read by the frontend build (Vite bakes them in; redeploy after changing)
-VITE_APP_NAME=ElDental
+VITE_APP_NAME=Dentrue
 VITE_API_URL=https://<app>/api/v1
 VITE_SOCKET_URL=https://<app>
 VITE_DEFAULT_LANG=ar
@@ -84,6 +84,6 @@ Secrets: `node -e "console.log(require('crypto').randomBytes(48).toString('hex')
    - **Demo:** `npm run seed` — the same plus the demo clinic and demo users with `Password123!`.
 3. Open `https://<app>` and sign in.
 
-**Email sender (Resend):** `MAIL_FROM` must use a domain verified in Resend (Domains → Add domain, then the DNS records). Without a domain use `ElDental <onboarding@resend.dev>`: Resend then delivers **only to the email of your Resend account**, which is enough for testing but not for patients.
+**Email sender (Resend):** `MAIL_FROM` must use a domain verified in Resend (Domains → Add domain, then the DNS records). Without a domain use `Dentrue <onboarding@resend.dev>`: Resend then delivers **only to the email of your Resend account**, which is enough for testing but not for patients.
 
 If the service does not start, the deploy log begins with `[env] Invalid environment configuration` and the variable at fault.

@@ -28,7 +28,7 @@ const schema = z
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     PORT: z.coerce.number().int().positive().default(4000),
     API_PREFIX: z.string().default('/api/v1'),
-    APP_NAME: z.string().default('ElDental'),
+    APP_NAME: z.string().default('Dentrue'),
     APP_VERSION: z.string().default('0.1.0'),
     API_PUBLIC_URL: z.string().url(),
     FRONTEND_URL: z.string().url(),
@@ -76,7 +76,7 @@ const schema = z
     SMTP_SECURE: bool,
     SMTP_USER: z.string().optional().default(''),
     SMTP_PASSWORD: z.string().optional().default(''),
-    MAIL_FROM: z.string().default('ElDental <no-reply@eldental.local>'),
+    MAIL_FROM: z.string().default('Dentrue <no-reply@dentrue.local>'),
     /** Resend (https://resend.com): when set, email goes through its HTTPS API instead of SMTP. */
     RESEND_API_KEY: z.string().optional().default(''),
 

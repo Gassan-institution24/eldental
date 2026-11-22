@@ -1,6 +1,6 @@
 # Tooth artwork: third-party notice
 
-`artwork.ts` is **not** original ElDental work. It was taken from the Hakeemna project, which took it from:
+`artwork.ts` is **not** original Dentrue work. It was taken from the Hakeemna project, which took it from:
 
 |               |                                                                             |
 | ------------- | --------------------------------------------------------------------------- |
@@ -36,4 +36,4 @@ Some layers sit inside groups that are also authored off, for example `zircon-cr
 the fillings inside `fillings`. `ToothArt.tsx` switches those parent groups on while a child layer is
 active. The Hakeemna renderer did not, so its crowns, veneers, inlays and fillings never showed.
 
-The mapping from ElDental condition codes to layer ids lives in `layers.ts`.
+The mapping from Dentrue condition codes to layer ids lives in `layers.ts`.

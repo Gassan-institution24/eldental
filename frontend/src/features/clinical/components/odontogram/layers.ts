@@ -1,7 +1,7 @@
 import type { EntryKind, ToothState } from '../../api';
 import { isAnterior } from './teeth';
 
-/** ElDental surface code → the artwork's face name. */
+/** Dentrue surface code → the artwork's face name. */
 const FACE: Record<string, string> = {
   M: 'mesial',
   D: 'distal',

@@ -1,12 +1,12 @@
-# ElDental — Hakeemna Reference (what was kept, changed, removed)
+# Dentrue — Hakeemna Reference (what was kept, changed, removed)
 
 > Hakeemna backend lives at `C:\Users\ASUS\Desktop\hakeemna\hakeemna-backend` and the frontend at `C:\Users\ASUS\Desktop\hakeemna\hakeemna-frontend`.
-> Read the referenced files **for domain knowledge only**. Do not copy their code style. ElDental is TypeScript with the layering described in `02_ARCHITECTURE.md`.
+> Read the referenced files **for domain knowledge only**. Do not copy their code style. Dentrue is TypeScript with the layering described in `02_ARCHITECTURE.md`.
 
 ---
 
 ## 1. Removed on purpose
-| Hakeemna concept | Where it lived | Why removed | ElDental replacement |
+| Hakeemna concept | Where it lived | Why removed | Dentrue replacement |
 |---|---|---|---|
 | **Work groups** | `models/companies/unitServices/work_groups.model.js`, `utils/queryScope.js`, `utils/scopeResolver.js`, `middleware/security.js` (workGroupIds) | It was both "the doctor's calendar" and the data-scope unit. That made appointments have no doctor field, and an employee with no group saw nothing. | `appointments.dentistId` + `chairId`; permission scopes `own`/`all` |
 | **Departments** | `models/companies/unitServices/departments.model.js` + `department` field on ~15 models | Not meaningful for a dental clinic | Nothing (chairs/rooms cover the physical layout) |
@@ -18,7 +18,7 @@
 | Stakeholders marketplace, blogs, training, video calls, TPO claims integration | various | Out of scope for v1 | Possibly later |
 
 ## 2. Kept (concept), rebuilt properly
-| Concept | Hakeemna source to read for domain knowledge | ElDental location |
+| Concept | Hakeemna source to read for domain knowledge | Dentrue location |
 |---|---|---|
 | Permission strings + role templates (FULL_ADMIN, RECEPTIONIST, DOCTOR, NURSE, ACCOUNTANT, HR_MANAGER) | `utils/permissions.js`, `models/companies/unitServices/role.model.js`, FE `src/auth/guard/acl-guard.jsx` | `core/rbac/*`, `04_ROLES_AND_PERMISSIONS.md` |
 | Owner bypass (`is_owner`) | `middleware/security.js` (`hasPermission`) | `staff.isOwner` |
@@ -58,7 +58,7 @@ See `11_SECURITY.md` §11, plus:
 ## 4. Login & seed parity
 Hakeemna dev users: `superadmin@hakeemna.com`, `admin@hakeemna.com`, `alaa@employee.com` (password `12345678`).
 
-ElDental seed (Phase 1) creates:
+Dentrue seed (Phase 1) creates:
 - `SEED_SUPERADMIN_EMAIL` / `SEED_SUPERADMIN_PASSWORD` from `backend/.env`;
 - demo clinic users, all with password `Password123!` (≥ 10 chars per password policy):
   - `owner@smile.local`

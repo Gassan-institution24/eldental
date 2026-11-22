@@ -1,4 +1,4 @@
-# ElDental — Data Model
+# Dentrue — Data Model
 
 > MongoDB 7 + Mongoose 8. All names camelCase. "T" = tenant-scoped (`clinicId` + `tenantPlugin`). "G" = global (platform-owned).
 > Every model also gets: `createdAt`, `updatedAt`, `createdBy`, `updatedBy`, `deletedAt`, `deletedBy` (unless noted).
@@ -8,7 +8,7 @@
 ## 1. Shared Types
 
 ### 1.1 One input per text field (no ar/en duplicates)
-Hakeemna had **two inputs for every name** (`name_english` + `name_arabic`, `general_info` + `general_info_arabic`). ElDental has **one field and one input**. The user types the value once, in whatever language they want (Arabic or English), and it is stored as a plain `string`.
+Hakeemna had **two inputs for every name** (`name_english` + `name_arabic`, `general_info` + `general_info_arabic`). Dentrue has **one field and one input**. The user types the value once, in whatever language they want (Arabic or English), and it is stored as a plain `string`.
 
 - **Interface language ≠ data language.** The UI (labels, menus, buttons, errors, emails, PDFs) is fully translated ar/en with i18n. **User-entered data** (patient names, procedure names, notes, clinic name, …) is stored and shown exactly as typed.
 - **System-seeded records** (chart of accounts, role templates, leave types, salary components, tooth conditions, procedure catalog, appointment types, permission labels) carry a `systemKey` (e.g. `accounts.AR_PATIENTS`) and **no stored translation**. Display rule: `name ?? t('seed.' + systemKey)`. The record is shown in the current UI language until the clinic renames it. Once renamed, the custom `name` is shown as typed. A **"Reset to default name"** action clears `name`.

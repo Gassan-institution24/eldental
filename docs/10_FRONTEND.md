@@ -1,4 +1,4 @@
-# ElDental — Frontend
+# Dentrue — Frontend
 
 ---
 

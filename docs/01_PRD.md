@@ -1,4 +1,4 @@
-# ElDental — Product Requirements (PRD)
+# Dentrue — Product Requirements (PRD)
 
 > Multi-clinic SaaS for dental practices: scheduling, dental charting, treatment plans, billing with full double-entry accounting, HR & payroll, and a patient portal.
 > Built on the same domain model as **Hakeemna**, without work groups, departments or employee engagements, and rebuilt to current best practice.
@@ -7,7 +7,7 @@
 
 ## 1. Vision
 
-A dental clinic in Jordan (and the wider region) should be able to sign up, configure its chairs, dentists, procedures and prices in under an hour, and then run its entire day from ElDental:
+A dental clinic in Jordan (and the wider region) should be able to sign up, configure its chairs, dentists, procedures and prices in under an hour, and then run its entire day from Dentrue:
 - book the patient;
 - chart the teeth;
 - plan treatment;

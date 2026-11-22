@@ -1,4 +1,4 @@
-# ElDental — Security
+# Dentrue — Security
 
 ---
 

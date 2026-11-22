@@ -1,5 +1,5 @@
 {
-  "name": "eldental",
+  "name": "dentrue",
   "version": "0.1.0",
   "private": true,
   "description": "Single-service build: the backend serves the built frontend (one origin).",

@@ -1,4 +1,4 @@
-# ElDental — Build Prompts
+# Dentrue — Build Prompts
 
 How to use:
 1. Open `C:\Users\ASUS\Desktop\dentalproject` in VS Code.
@@ -11,7 +11,7 @@ How to use:
 ## Master Prompt (paste this first)
 
 ```
-You are building "ElDental", a multi-clinic SaaS web app for dental clinics (backend + frontend), in this repository.
+You are building "Dentrue", a multi-clinic SaaS web app for dental clinics (backend + frontend), in this repository.
 
 BEFORE WRITING ANY CODE:
 1. Read CLAUDE.md completely.

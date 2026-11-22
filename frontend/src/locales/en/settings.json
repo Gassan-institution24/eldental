@@ -206,7 +206,7 @@
     "incomeSource": "Income source sequence",
     "saved": "Integration settings saved",
     "whatsapp": "WhatsApp reminders",
-    "whatsappHint": "WhatsApp is provided by the ElDental platform. Ask your platform administrator to enable it for your clinic."
+    "whatsappHint": "WhatsApp is provided by the Dentrue platform. Ask your platform administrator to enable it for your clinic."
   },
   "common": {
     "edit": "Edit",

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "homeTitle": "ElDental — Dental clinic management, beautifully simple",
+    "homeTitle": "Dentrue — Dental clinic management, beautifully simple",
     "features": "Features",
     "pricing": "Pricing",
     "about": "About",
@@ -132,7 +132,7 @@
     "s1": {
       "overline": "Front desk",
       "title": "Book in three clicks after you find the patient",
-      "body": "Type a name or phone, pick the treatment, choose a suggested slot. If someone grabs it first, ElDental offers the next three free times.",
+      "body": "Type a name or phone, pick the treatment, choose a suggested slot. If someone grabs it first, Dentrue offers the next three free times.",
       "b1": "Resource calendar for dentists and chairs",
       "b2": "WhatsApp and email reminders",
       "b3": "Live today board with wait-time timers"
@@ -231,7 +231,7 @@
   "faq": {
     "overline": "FAQ",
     "title": "Questions, answered",
-    "q1": "Is ElDental available in Arabic?",
+    "q1": "Is Dentrue available in Arabic?",
     "a1": "Yes. Arabic is the default language with perfect right-to-left layout, and you can switch to English at any time — even on the sign-in page.",
     "q2": "Does it support JoFotara e-invoicing?",
     "a2": "Yes. Issued invoices are submitted to JoFotara automatically and the returned QR code is printed on the invoice.",
@@ -242,11 +242,11 @@
     "q5": "Can I move from another system?",
     "a5": "Yes. We help you import patients and opening balances so you can start with your history in place.",
     "q6": "Do I need to install anything?",
-    "a6": "No. ElDental runs in the browser on any computer, tablet or phone, and patients can install the portal like an app."
+    "a6": "No. Dentrue runs in the browser on any computer, tablet or phone, and patients can install the portal like an app."
   },
   "cta": {
     "title": "Ready to give your clinic superpowers?",
-    "subtitle": "Join clinics that run their whole day from ElDental. Your 30-day trial starts today.",
+    "subtitle": "Join clinics that run their whole day from Dentrue. Your 30-day trial starts today.",
     "primary": "Book a free demo",
     "secondary": "Sign in"
   },
@@ -261,11 +261,11 @@
   "about": {
     "overline": "About us",
     "title": "We build software dentists are proud to use",
-    "subtitle": "ElDental started inside real clinics. We watched receptionists juggle paper calendars, dentists re-type notes and accountants rebuild the books every month — and decided it should be better.",
+    "subtitle": "Dentrue started inside real clinics. We watched receptionists juggle paper calendars, dentists re-type notes and accountants rebuild the books every month — and decided it should be better.",
     "missionTitle": "Our mission",
     "missionBody": "Give every dental clinic in the region a calm, connected workday: from the first phone call to the final journal entry, without spreadsheets, double entry or guesswork.",
     "storyTitle": "Our story",
-    "storyBody": "We spent years building healthcare software for clinics in Jordan. ElDental is the result of everything we learned — rebuilt from scratch for dentistry, with Arabic first, security by design and accounting that actually balances.",
+    "storyBody": "We spent years building healthcare software for clinics in Jordan. Dentrue is the result of everything we learned — rebuilt from scratch for dentistry, with Arabic first, security by design and accounting that actually balances.",
     "valuesTitle": "What we believe",
     "v1": {
       "title": "Clinics first",
@@ -283,7 +283,7 @@
       "title": "Numbers that add up",
       "body": "Every financial event is a balanced journal entry. Always."
     },
-    "numbersTitle": "ElDental in numbers",
+    "numbersTitle": "Dentrue in numbers",
     "n1v": "12+",
     "n1l": "integrated modules",
     "n2v": "80+",
@@ -296,7 +296,7 @@
   "securityPage": {
     "overline": "Security & privacy",
     "title": "Your patients trust you. You can trust us.",
-    "subtitle": "Security isn't a feature we added — it's how ElDental is built, from the database to the browser.",
+    "subtitle": "Security isn't a feature we added — it's how Dentrue is built, from the database to the browser.",
     "i1": {
       "title": "Strict clinic isolation",
       "body": "Every record belongs to one clinic and is filtered in the data layer. Automated tests prove clinics can never see each other's data."
@@ -362,7 +362,7 @@
     "updated": "Last updated: {{date}}",
     "privacy": {
       "title": "Privacy policy",
-      "intro": "This policy explains what information ElDental processes, why, and the choices you have. Clinics remain the controllers of their patients' data; ElDental processes it on their behalf.",
+      "intro": "This policy explains what information Dentrue processes, why, and the choices you have. Clinics remain the controllers of their patients' data; Dentrue processes it on their behalf.",
       "s1t": "Information we process",
       "s1b": "Account information for clinic staff (name, email, phone), clinic configuration, and the patient, clinical and financial records that clinics enter. We also keep security and usage logs without the values you type into forms.",
       "s2t": "How we use it",
@@ -378,9 +378,9 @@
     },
     "terms": {
       "title": "Terms of service",
-      "intro": "These terms govern the use of ElDental by clinics and their staff. By creating an account you agree to them on behalf of your clinic.",
+      "intro": "These terms govern the use of Dentrue by clinics and their staff. By creating an account you agree to them on behalf of your clinic.",
       "s1t": "The service",
-      "s1b": "ElDental provides cloud software for scheduling, clinical records, billing, accounting, HR and patient communication. Features depend on your plan.",
+      "s1b": "Dentrue provides cloud software for scheduling, clinical records, billing, accounting, HR and patient communication. Features depend on your plan.",
       "s2t": "Your responsibilities",
       "s2b": "You are responsible for the accuracy of the data you enter, for granting permissions appropriately and for keeping your login credentials secure.",
       "s3t": "Subscriptions & billing",
@@ -388,7 +388,7 @@
       "s4t": "Data ownership",
       "s4b": "Your clinic owns its data. You can export it at any time, and we will help you move it if you decide to leave.",
       "s5t": "Availability",
-      "s5b": "We work hard to keep ElDental available around the clock and announce planned maintenance in advance.",
+      "s5b": "We work hard to keep Dentrue available around the clock and announce planned maintenance in advance.",
       "s6t": "Changes",
       "s6b": "We may update these terms and will notify clinic owners of material changes before they take effect."
     }

@@ -1,27 +1,27 @@
 # 08b — Inventory: Stock, Purchasing, Containers & Clinical Usage
 
 Replaces the lightweight inventory (single quantity + average cost per item). Built from the
-**DentMadar Inventory v2 (containers)** reference and adapted to ElDental: tenancy, RBAC, field
+**DentMadar Inventory v2 (containers)** reference and adapted to Dentrue: tenancy, RBAC, field
 policies, Zod, integer money, the existing chart of accounts, suppliers, supplier bills and payments.
 
 ## 1. Scope & what came from DentMadar
 
-| DentMadar | ElDental |
+| DentMadar | Dentrue |
 |---|---|
 | `Inventory_Items` | `inventoryItems` (same collection as before, extended) |
-| `Inventory_Locations` (warehouse / chair / medication_prep / quarantine) | `inventoryLocations`; a chair location links an ElDental `Chair` |
+| `Inventory_Locations` (warehouse / chair / medication_prep / quarantine) | `inventoryLocations`; a chair location links an Dentrue `Chair` |
 | `Inventory_Batches` (lot, expiry, unit cost) | `inventoryBatches` — cost kept as `packCost / unitsPerPack` (exact) |
 | `Inventory_Stock_Balances` | `inventoryBalances` (location × item × lot) |
 | `Inventory_Stock_Movements` (immutable) | `inventoryMovements` |
 | `Inventory_Containers` / `_Container_Events` | `inventoryContainers` / `inventoryContainerEvents` |
 | `Inventory_Purchase_Orders` / `_Goods_Receipts` | `purchaseOrders` / `goodsReceipts` |
 | `Inventory_Procedure_Materials` | `procedureMaterials`, keyed by the clinic's `ClinicProcedure` |
-| `Inventory_Clinical_Usage` | `clinicalUsages`, keyed by ElDental's `PerformedProcedure` |
+| `Inventory_Clinical_Usage` | `clinicalUsages`, keyed by Dentrue's `PerformedProcedure` |
 | `Inventory_Suppliers` | **not duplicated** — accounting `suppliers` |
 | `AP_Vendor_Bills` | **not duplicated** — a posted accounting `SupplierBill` raised from the receipt |
 | `AP_Supplier_Payments`, `Cash_Registers/Sessions/Transactions` | **not duplicated** — Accounting → supplier payments, billing cash sessions |
 | `Accounting_Journal_Entries` + demo account codes | **not duplicated** — `postEntry` with system keys (§4) |
-| `Users` + demo login / roles | ElDental auth, permissions and field policy (§7) |
+| `Users` + demo login / roles | Dentrue auth, permissions and field policy (§7) |
 | `X-Idempotency-Key` + `Operation_Idempotency` | `Idempotency-Key` header, unique `idempotencyKey` on the posted document |
 
 Not built (as in DentMadar): tax/freight/price variance on receipts, returns to supplier, reversal of

@@ -1,4 +1,4 @@
-# ElDental — Module: Dental Clinical
+# Dentrue — Module: Dental Clinical
 
 ---
 

@@ -1,6 +1,6 @@
 import type { RequestHandler } from 'express';
 
-export const ROUTE_META = Symbol.for('eldental.routeMeta');
+export const ROUTE_META = Symbol.for('dentrue.routeMeta');
 export type RouteMeta = { public?: boolean; permission?: string; kind?: string };
 export type TaggedHandler = RequestHandler & { [ROUTE_META]?: RouteMeta };
 

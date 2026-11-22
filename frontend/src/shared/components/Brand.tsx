@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router-dom';
 import { brand } from '@/theme/tokens';
 
-/** The ElDental mark: a stylised tooth on the brand gradient. */
+/** The Dentrue mark: a stylised tooth on the brand gradient. */
 export function LogoMark({ size = 36 }: { size?: number }) {
   const id = useId().replace(/:/g, '');
   return (

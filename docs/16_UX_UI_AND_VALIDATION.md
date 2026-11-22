@@ -1,4 +1,4 @@
-# ElDental — UX/UI Design System & Input Validation
+# Dentrue — UX/UI Design System & Input Validation
 
 > Goal: a **complete, polished product**, not a template with forms.
 > - Every screen is designed for its user's real task.

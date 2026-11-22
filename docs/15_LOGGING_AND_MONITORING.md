@@ -1,4 +1,4 @@
-# ElDental — Logging, Activity Tracking & Monitoring
+# Dentrue — Logging, Activity Tracking & Monitoring
 
 > Requirement: **everything is recorded.** That means logs and errors, every movement a user makes, and any trouble a user faces. Superadmins can see all of it across clinics. Clinic owners can see their clinic's part.
 
@@ -93,7 +93,7 @@ systemErrors: {
   - `clientIssues` 365 days;
   - `systemErrors` until resolved + 365 days;
   - `auditLogs` kept permanently by default.
-- Logs are written to separate collections (optionally a separate database `eldental_logs`), so log volume never slows clinical data.
+- Logs are written to separate collections (optionally a separate database `dentrue_logs`), so log volume never slows clinical data.
 
 ## 5. Viewing logs (UI)
 **Superadmin** (`/admin/logs`, permissions `platform.logs.*`):

@@ -1,4 +1,4 @@
-# ElDental — API Conventions & Endpoint Map
+# Dentrue — API Conventions & Endpoint Map
 
 ---
 

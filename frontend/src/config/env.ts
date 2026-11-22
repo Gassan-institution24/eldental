@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const schema = z.object({
-  VITE_APP_NAME: z.string().default('ElDental'),
+  VITE_APP_NAME: z.string().default('Dentrue'),
   VITE_API_URL: z.string().url(),
   VITE_SOCKET_URL: z.string().url(),
   VITE_DEFAULT_LANG: z.enum(['ar', 'en']).default('ar'),

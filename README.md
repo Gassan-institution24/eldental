@@ -1,4 +1,4 @@
-# ElDental — Dental Clinic Management (SaaS)
+# Dentrue — Dental Clinic Management (SaaS)
 
 Multi-clinic web platform for dental practices. It covers:
 - appointments and scheduling;

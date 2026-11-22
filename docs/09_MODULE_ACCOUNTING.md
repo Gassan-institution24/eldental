@@ -1,7 +1,7 @@
-# ElDental — Module: Billing & Double-Entry Accounting
+# Dentrue — Module: Billing & Double-Entry Accounting
 
 > Hakeemna was invoice-centric. It had `Ledger_account_1/2` fields that were never used, and no general ledger.
-> ElDental keeps a **real general ledger**. Every financial event posts a balanced, immutable journal entry automatically. Reports are built **from the ledger**, never from invoice tables.
+> Dentrue keeps a **real general ledger**. Every financial event posts a balanced, immutable journal entry automatically. Reports are built **from the ledger**, never from invoice tables.
 
 ---
 

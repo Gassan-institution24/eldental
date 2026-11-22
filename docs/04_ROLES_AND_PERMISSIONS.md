@@ -1,4 +1,4 @@
-# ElDental — Roles & Permissions (fully customisable, down to the field)
+# Dentrue — Roles & Permissions (fully customisable, down to the field)
 
 ---
 

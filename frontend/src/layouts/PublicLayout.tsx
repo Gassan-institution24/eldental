@@ -221,7 +221,7 @@ function Footer() {
               <Stack direction="row" spacing={2} alignItems="center">
                 <Mail size={16} />
                 <Typography variant="body2" dir="ltr">
-                  hello@eldental.app
+                  hello@dentrue.app
                 </Typography>
               </Stack>
               <Stack direction="row" spacing={2} alignItems="center">
