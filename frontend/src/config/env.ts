@@ -11,10 +11,18 @@ const schema = z.object({
   VITE_FULLCALENDAR_LICENSE_KEY: z.string().default('GPL-My-Project-Is-Open-Source'),
 });
 
+/**
+ * In production the backend serves this app, so the API lives on the page's own origin.
+ * Defaulting to it means the build works on any domain without baking in an address;
+ * VITE_API_URL / VITE_SOCKET_URL only override it (e.g. an API on another host).
+ */
+const defaultOrigin =
+  import.meta.env.PROD && typeof window !== 'undefined' ? window.location.origin : 'http://localhost:4000';
+
 const parsed = schema.safeParse({
-  VITE_API_URL: 'http://localhost:4000/api/v1',
-  VITE_SOCKET_URL: 'http://localhost:4000',
   ...import.meta.env,
+  VITE_API_URL: import.meta.env.VITE_API_URL || `${defaultOrigin}/api/v1`,
+  VITE_SOCKET_URL: import.meta.env.VITE_SOCKET_URL || defaultOrigin,
 });
 
 if (!parsed.success) {
