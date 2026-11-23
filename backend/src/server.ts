@@ -5,6 +5,7 @@ import { logger } from '@/config/logger';
 import { closeRedis, probeRedis } from '@/config/redis';
 import { flushRequestLogs } from '@/core/logging/requestLogger';
 import { recordSystemError } from '@/core/logging/systemErrors.service';
+import { startWorkers, stopWorkers } from '@/core/jobs/workers';
 import { startRuntime, stopRuntime } from '@/runtime';
 import { createApp } from './app';
 
@@ -15,6 +16,10 @@ async function main(): Promise<void> {
   const app = createApp();
   const server = createServer(app);
   await startRuntime(server);
+  // One Railway service runs everything: without this, queued jobs (emails, reminders) sit in
+  // Redis with nobody consuming them. Set RUN_WORKERS_IN_PROCESS=false only when a separate
+  // `npm run worker` service is deployed.
+  if (env.RUN_WORKERS_IN_PROCESS) await startWorkers();
   server.listen(env.PORT, () => {
     logger.info(`${env.APP_NAME} API listening on ${env.API_PUBLIC_URL} (docs: /api/docs)`);
   });
@@ -22,6 +27,7 @@ async function main(): Promise<void> {
   const shutdown = async (signal: string) => {
     logger.info({ signal }, 'shutting down');
     server.close();
+    await stopWorkers();
     await stopRuntime();
     await flushRequestLogs();
     await closeRedis();
