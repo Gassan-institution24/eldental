@@ -91,9 +91,13 @@ Void: `POST /:id/void { reason }`. Allowed only if the linked invoice line is st
 - Unsigned notes older than 24h appear on the dentist's dashboard as a to-do.
 
 ## 6. Periodontal Chart
-- 6 sites per tooth (MB, B, DB, ML, L, DL): probing depth, recession, bleeding on probing (BOP), suppuration. Per tooth: mobility (0–3), furcation (I–III), plaque.
-- Computed: CAL = PD + recession; %BOP; number of sites ≥ 4 mm / ≥ 6 mm.
-- Fast keyboard entry UI (type digits and it auto-advances sites) and a comparison view between two exams.
+Same look and behaviour as Hakeemna's periodontogram (`frontend/src/features/clinical/components/perio/`).
+- 6 sites per tooth, stored in the order MB, B, DB, ML, L, DL: probing depth (PD, 1–15 mm; 0 = not charted), gingival margin (GM, CEJ → margin, −10…20 mm: recession +, enlargement −), bleeding on probing (BOP), suppuration (SUP). GM, BOP and SUP only exist on a probed site (the server clears them otherwise). Per tooth: mobility (0–3), furcation (I–III, multi-rooted teeth only), plaque, notes.
+- Computed live, never stored: CAL = PD + GM per site; charted sites, %BOP, max/average PD and CAL, sites ≥ 4/5/6 mm, suppuration sites, % teeth with plaque. Only charted sites of teeth in the mouth count.
+- Layout: per arch, header rows (tooth number, mobility, furcation, plaque), then for each side CAL, GM, PD and BOP·SUP rows around a graph strip that draws each tooth (crown + roots on its CEJ), the mm grid, the gingival-margin line and the pocket-bottom line with the pocket shaded. Anatomical left-to-right in Arabic too. The chart fills the available width and scrolls below the minimum cell size.
+- Tooth status comes from the odontogram, read only: missing, unerupted, impacted and bridge-pontic teeth cannot be probed; implants are marked IMP.
+- Fast keyboard entry: a PD digit 2–9 commits and jumps to the next site (1 waits for 10–15 or Enter), arrows move, B toggles bleeding, S suppuration.
+- One exam per day. Today's exam is editable and saved in one request (Save; Discard; Copy previous exam; unsaved/saved status; conflict message on a version clash; leave-page warning). Earlier exams are shown read only from the exam selector.
 
 ## 7. Prescriptions
 - Items come from the global medicines catalog or free text.

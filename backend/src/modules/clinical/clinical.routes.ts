@@ -322,8 +322,12 @@ clinicalRouter.use(
 /* ---------- perio (07 §6) ---------- */
 
 type PerioTooth = { pocketDepth: number[]; recession: number[]; bleeding: boolean[]; suppuration: boolean[]; mobility: number; furcation: number; missing?: boolean };
+/** Only charted sites (PD > 0) of teeth in the mouth count. */
 function perioSummary(teeth: Record<string, PerioTooth>) {
-  const sites = Object.values(teeth).filter((t) => !t.missing).flatMap((t) => t.pocketDepth.map((pd, i) => ({ pd, cal: pd + (t.recession[i] ?? 0), bop: t.bleeding[i] })));
+  const sites = Object.values(teeth)
+    .filter((t) => !t.missing)
+    .flatMap((t) => t.pocketDepth.map((pd, i) => ({ pd, cal: pd + (t.recession[i] ?? 0), bop: t.bleeding[i] })))
+    .filter((x) => x.pd > 0);
   const n = sites.length || 1;
   return {
     sites: sites.length,

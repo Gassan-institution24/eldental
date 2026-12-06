@@ -139,20 +139,33 @@ export const templateBody = z
 
 /* ---------- perio ---------- */
 
+/**
+ * One tooth of a perio exam (07 §6). Six sites in the order MB, B, DB, ML, L, DL.
+ * Pocket depth 0 = site not charted, 1–15 mm otherwise. Recession is the gingival margin
+ * (CEJ → margin): positive = recession, negative = enlargement, −10…20 mm. CAL = PD + GM.
+ */
 const six = <T extends z.ZodTypeAny>(t: T) => z.array(t).length(6);
-const mm = z.number().int().min(0, { message: 'out_of_range' }).max(20, { message: 'out_of_range' });
 const perioTooth = z
   .object({
-    pocketDepth: six(mm),
-    recession: six(z.number().int().min(-5, { message: 'out_of_range' }).max(20, { message: 'out_of_range' })),
+    pocketDepth: six(z.number().int().min(0, { message: 'out_of_range' }).max(15, { message: 'out_of_range' })),
+    recession: six(z.number().int().min(-10, { message: 'out_of_range' }).max(20, { message: 'out_of_range' })),
     bleeding: six(z.boolean()),
     suppuration: six(z.boolean()),
-    plaque: six(z.boolean()).optional(),
+    // Per tooth; older exams sent one flag per site (any site → the tooth has plaque).
+    plaque: z.union([z.boolean(), six(z.boolean()).transform((a) => a.some(Boolean))]).default(false),
     mobility: z.number().int().min(0).max(3).default(0),
     furcation: z.number().int().min(0).max(3).default(0),
+    notes: optional(freeText(500)),
     missing: z.boolean().default(false),
   })
-  .strict();
+  .strict()
+  // GM, bleeding and suppuration only exist on a probed site.
+  .transform((t) => ({
+    ...t,
+    recession: t.recession.map((v, i) => (t.pocketDepth[i] ? v : 0)),
+    bleeding: t.bleeding.map((v, i) => Boolean(t.pocketDepth[i]) && v),
+    suppuration: t.suppuration.map((v, i) => Boolean(t.pocketDepth[i]) && v),
+  }));
 export const perioBody = z
   .object({ patientId: objectId(), examDate: dateOnly(), teeth: z.record(z.string().regex(/^\d{2}$/), perioTooth), notes: optional(freeText(2000)) })
   .strict();

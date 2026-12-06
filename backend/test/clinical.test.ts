@@ -184,6 +184,16 @@ describe('notes, perio, prescriptions, lab orders, consents', () => {
     expect(res.body.data.summary).toMatchObject({ sites: 6, sites4mm: 2, sites6mm: 1, bopPercent: 33.3 });
   });
 
+  it('perio: unprobed sites are not counted and carry no GM or bleeding; plaque and notes per tooth', async () => {
+    const t = { pocketDepth: [5, 0, 0, 0, 0, 0], recession: [-2, 3, 0, 0, 0, 0], bleeding: [true, true, false, false, false, false], suppuration: [false, false, false, false, false, false], plaque: true, notes: 'Deep mesial pocket' };
+    const res = await api(dentist).post('/perio').send({ patientId, examDate: localDate(new Date(), TZ), teeth: { '36': t } });
+    expect(res.status).toBe(201);
+    expect(res.body.data.teeth['36']).toMatchObject({ recession: [-2, 0, 0, 0, 0, 0], bleeding: [true, false, false, false, false, false], plaque: true, notes: 'Deep mesial pocket' });
+    expect(res.body.data.summary).toMatchObject({ sites: 1, bopPercent: 100, meanCal: 3 });
+    const tooDeep = await api(dentist).post('/perio').send({ patientId, examDate: localDate(new Date(), TZ), teeth: { '36': { ...t, pocketDepth: [16, 0, 0, 0, 0, 0] } } });
+    expect(tooDeep.status).toBe(422);
+  });
+
   it('prescriptions are numbered and printable; receptionists cannot write them', async () => {
     const rx = await api(dentist).post('/prescriptions').send({ patientId, items: [{ name: 'Amoxicillin 500 mg', dose: '1 capsule', frequency: '3× daily', durationDays: 7 }] });
     expect(rx.status).toBe(201);

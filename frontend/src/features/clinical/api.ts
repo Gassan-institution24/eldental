@@ -141,6 +141,9 @@ export type PerioTooth = {
   suppuration: boolean[];
   mobility: number;
   furcation: number;
+  /** Per tooth (older exams stored one flag per site). */
+  plaque?: boolean | boolean[];
+  notes?: string;
   missing?: boolean;
 };
 export type PerioExam = Entity & {
@@ -276,10 +279,11 @@ function useInvalidate() {
 
 /* ---------- chart ---------- */
 
-export const useChart = (patientId: string) =>
+export const useChart = (patientId: string, opts: { enabled?: boolean } = {}) =>
   useQuery({
     queryKey: k.chart(patientId),
     queryFn: () => getData<Chart>(`/patients/${patientId}/chart`),
+    enabled: opts.enabled ?? true,
   });
 export const useConditions = () =>
   useQuery({
