@@ -106,7 +106,8 @@ api.interceptors.response.use(
       if (token === null) logoutHandler?.();
       return Promise.reject(apiErr);
     }
-    if (apiErr.status === 401 && !config.skipAuthRefresh) logoutHandler?.();
+    // A request that still fails after a successful renewal just fails: the session itself is
+    // only ever ended by /auth/refresh answering 401 (sign-out, password change, access removed).
 
     // 422s are tracked by the form wrapper (field + rule), 401 is a normal flow.
     if (!config.silent && apiErr.status !== 401 && apiErr.status !== 422) {

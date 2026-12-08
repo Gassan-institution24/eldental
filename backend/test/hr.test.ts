@@ -45,7 +45,8 @@ describe('leave', () => {
     expect(bal).toMatchObject({ entitled: 14, pending: 6, remaining: 8 });
     const overlap = await api(reception).post('/leave-requests').send({ leaveTypeId: await typeId('annual', reception), startDate: addDays(sun, 1), endDate: addDays(sun, 2) });
     expect(overlap.body.error.code).toBe('LEAVE_OVERLAP');
-    const tooMuch = await api(reception).post('/leave-requests').send({ leaveTypeId: await typeId('annual', reception), startDate: addDays(sun, 14), endDate: addDays(sun, 30) });
+    // Longer than any balance, even right after a new leave year starts (entitlement + carry-over).
+    const tooMuch = await api(reception).post('/leave-requests').send({ leaveTypeId: await typeId('annual', reception), startDate: addDays(sun, 14), endDate: addDays(sun, 50) });
     expect(tooMuch.body.error.code).toBe('LEAVE_INSUFFICIENT_BALANCE');
     const unpaid = await api(reception).post('/leave-requests').send({ leaveTypeId: await typeId('unpaid', reception), startDate: addDays(sun, 14), endDate: addDays(sun, 30) });
     expect(unpaid.status).toBe(201);

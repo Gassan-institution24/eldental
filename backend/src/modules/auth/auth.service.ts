@@ -24,7 +24,7 @@ import {
   familyOf,
   revokeAllForUser,
   revokeFamilyByRaw,
-  rotateRefreshToken,
+  renewRefreshToken,
   setFamilyClinic,
   type ClinicChoice,
   type IssuedRefresh,
@@ -243,7 +243,7 @@ export async function mfaDisable(auth: AuthContext, code: string): Promise<void>
 /** POST /auth/refresh — rotates and returns a new access token for the same clinic. */
 export async function refresh(raw: string | undefined): Promise<{ accessToken: string; refresh: IssuedRefresh }> {
   if (!raw) throw ApiError.unauthenticated('SESSION_REVOKED', 'No refresh token');
-  const { refresh: next, token } = await rotateRefreshToken(raw);
+  const { refresh: next, token } = await renewRefreshToken(raw);
   const user = await UserModel.findById(token.userId);
   if (!user || user.status === 'disabled') throw ApiError.unauthenticated('ACCOUNT_DISABLED', 'Account disabled');
   if (token.clinicId && user.kind === 'staff') {

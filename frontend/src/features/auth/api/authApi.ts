@@ -29,7 +29,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * POST /auth/refresh (cookie). Returns the new access token, or null when the session is over
- * (401/403). A temporary failure (offline, 429, 5xx during a redeploy) is retried twice and then
+ * (401). A temporary failure (offline, 429, 5xx during a redeploy) is retried twice and then
  * rethrown, so the caller keeps the session instead of signing the user out.
  */
 export async function refreshAccessToken(): Promise<string | null> {
@@ -43,7 +43,8 @@ export async function refreshAccessToken(): Promise<string | null> {
       storeToken(token);
       return token;
     } catch (err) {
-      if (isApiError(err) && (err.status === 401 || err.status === 403)) return null;
+      // Only the server saying the session is over (401) signs the user out.
+      if (isApiError(err) && err.status === 401) return null;
       if (attempt >= 2) throw err;
       await wait(1000 * 2 ** attempt);
     }

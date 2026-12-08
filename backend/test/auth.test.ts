@@ -1,5 +1,5 @@
 import request from 'supertest';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RefreshTokenModel } from '@/modules/auth/auth.models';
 import { UserModel } from '@/modules/users/user.model';
 import { useTestDb } from './db';
@@ -70,39 +70,58 @@ describe('/auth/me', () => {
   });
 });
 
-describe('refresh rotation', () => {
-  it('rotates the token and detects reuse (revokes the family)', async () => {
+describe('session renewal', () => {
+  const refresh = (cookie: string) => request(getApp()).post('/api/v1/auth/refresh').set('Cookie', cookie);
+
+  it('keeps the same session: parallel tabs, reloads and lost replies never sign out', async () => {
     const s = await login(c.ownerEmail);
-    const r1 = await request(getApp()).post('/api/v1/auth/refresh').set('Cookie', s.cookie);
-    expect(r1.status).toBe(200);
-    const newCookie = String((r1.headers['set-cookie'] as unknown as string[])[0]).split(';')[0]!;
-    expect(newCookie).not.toBe(s.cookie);
-    // A parallel request (another tab, a reload) presenting it moments later still gets in.
-    const parallel = await request(getApp()).post('/api/v1/auth/refresh').set('Cookie', s.cookie);
-    expect(parallel.status).toBe(200);
-    // After the grace window, reusing the old (rotated) token → whole family revoked.
-    await RefreshTokenModel.updateMany({ revokedReason: 'rotated' }, { $set: { revokedAt: new Date(Date.now() - 60_000) } });
-    const reuse = await request(getApp()).post('/api/v1/auth/refresh').set('Cookie', s.cookie);
-    expect(reuse.status).toBe(401);
-    expect(reuse.body.error.code).toBe('SESSION_REVOKED');
-    const afterReuse = await request(getApp()).post('/api/v1/auth/refresh').set('Cookie', newCookie);
-    expect(afterReuse.status).toBe(401);
-    expect(await RefreshTokenModel.countDocuments({ revokedReason: 'reuse_detected' })).toBeGreaterThan(0);
+    const [a, b] = await Promise.all([refresh(s.cookie), refresh(s.cookie)]);
+    expect(a.status).toBe(200);
+    expect(b.status).toBe(200);
+    // The browser never got the reply of the first refresh: the same cookie still works later.
+    for (let i = 0; i < 3; i += 1) expect((await refresh(s.cookie)).status).toBe(200);
+    expect(await RefreshTokenModel.countDocuments({ revokedAt: { $ne: null } })).toBe(0);
   });
 
-  it('logout revokes the session', async () => {
+  it('slides the expiry forward and always sets a persistent cookie', async () => {
+    const s = await login(c.ownerEmail);
+    await RefreshTokenModel.updateMany({}, { $set: { expiresAt: new Date(Date.now() + 60_000) } });
+    const r = await refresh(s.cookie);
+    expect(String(r.headers['set-cookie'])).toContain('Expires=');
+    const t = await RefreshTokenModel.findOne().lean();
+    expect(t!.expiresAt.getTime()).toBeGreaterThan(Date.now() + 29 * 86_400_000);
+  });
+
+  it('a session started without "remember me" also persists', async () => {
+    const res = await request(getApp()).post('/api/v1/auth/login').send({ email: c.ownerEmail, password: PASSWORD, remember: false });
+    expect(String(res.headers['set-cookie'])).toContain('Expires=');
+  });
+
+  it('takes back a token the old rotating scheme replaced while the session is live', async () => {
+    const s = await login(c.ownerEmail);
+    const t = await RefreshTokenModel.findOne().lean();
+    await RefreshTokenModel.create({ ...t, _id: undefined, tokenHash: 'other-live-token' });
+    await RefreshTokenModel.updateOne({ _id: t!._id }, { $set: { revokedAt: new Date(Date.now() - 86_400_000), revokedReason: 'rotated' } });
+    expect((await refresh(s.cookie)).status).toBe(200);
+  });
+
+  it('logout ends the session, and a temporary error never clears the cookie', async () => {
     const s = await login(c.ownerEmail);
     await request(getApp()).post('/api/v1/auth/logout').set('Cookie', s.cookie);
-    expect((await request(getApp()).post('/api/v1/auth/refresh').set('Cookie', s.cookie)).status).toBe(401);
-  });
+    const gone = await refresh(s.cookie);
+    expect(gone.status).toBe(401);
+    expect(gone.body.error.code).toBe('SESSION_REVOKED');
+    expect(String(gone.headers['set-cookie'])).toMatch(/^eld_rt=;/);
 
-  it('the grace window never reopens a logged-out session', async () => {
-    const s = await login(c.ownerEmail);
-    const r1 = await request(getApp()).post('/api/v1/auth/refresh').set('Cookie', s.cookie);
-    const fresh = String((r1.headers['set-cookie'] as unknown as string[])[0]).split(';')[0]!;
-    await request(getApp()).post('/api/v1/auth/logout').set('Cookie', fresh);
-    // The old token was rotated seconds ago, but the session is gone.
-    expect((await request(getApp()).post('/api/v1/auth/refresh').set('Cookie', s.cookie)).status).toBe(401);
+    const s2 = await login(c.ownerEmail);
+    const spy = vi.spyOn(RefreshTokenModel, 'findOne').mockImplementationOnce(() => {
+      throw new Error('database unavailable');
+    });
+    const blip = await refresh(s2.cookie);
+    spy.mockRestore();
+    expect(blip.status).toBe(500);
+    expect(blip.headers['set-cookie']).toBeUndefined();
+    expect((await refresh(s2.cookie)).status).toBe(200);
   });
 });
 

@@ -1,6 +1,6 @@
 import { Schema, model, type InferSchemaType } from 'mongoose';
 
-/** Opaque rotating refresh tokens, stored hashed (11_SECURITY.md §1). */
+/** Opaque refresh tokens with a sliding expiry, stored hashed (11_SECURITY.md §1). */
 const refreshTokenSchema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },

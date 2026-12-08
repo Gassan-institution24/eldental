@@ -22,7 +22,7 @@ function cookieOptions(remember: boolean, expiresAt?: Date): CookieOptions {
     sameSite: 'strict',
     path: cookiePath,
     ...(env.COOKIE_DOMAIN && env.COOKIE_DOMAIN !== 'localhost' ? { domain: env.COOKIE_DOMAIN } : {}),
-    // Without "remember this device" the cookie lives for the browser session only.
+    // Sessions persist until sign-out; the expiry slides forward on every renewal.
     ...(remember && expiresAt ? { expires: expiresAt } : {}),
   };
 }
@@ -67,7 +67,9 @@ authRouter.post(
       setRefreshCookieFor(res, r.refresh);
       ok(res, { accessToken: r.accessToken });
     } catch (err) {
-      clearRefreshCookie(res);
+      // Only a session that is really over loses its cookie; a passing error (database
+      // hiccup during a redeploy, timeout) must never sign the user out.
+      if (err instanceof ApiError && err.status === 401) clearRefreshCookie(res);
       throw err;
     }
   }),

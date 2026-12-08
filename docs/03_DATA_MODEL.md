@@ -147,7 +147,7 @@ Index: `{clinicId, key}` unique.
 Platform (superadmin) permissions are stored on `users.platformPermissions` with the same `Grant` shape (scope `all`). See `04_ROLES_AND_PERMISSIONS.md` §8.
 
 ### `refreshTokens` (G)
-`userId`, `clinicId?`, `tokenHash` (sha256), `familyId` (rotation chain), `expiresAt` (TTL index), `revokedAt`, `replacedByHash`, `userAgent`, `ip`.
+`userId`, `clinicId?`, `tokenHash` (sha256), `familyId` (one sign-in session), `expiresAt` (TTL index, slides forward on every renewal), `revokedAt`, `revokedReason`, `lastUsedAt`, `replacedByHash` (former rotation scheme), `userAgent`, `ip`.
 
 ### `otpCodes` (G)
 `target` (email or phone), `purpose` (`verify_email`\|`verify_phone`\|`reset_password`\|`link_patient`\|`login`), `codeHash`, `attempts`, `expiresAt` (TTL).

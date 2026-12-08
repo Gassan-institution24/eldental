@@ -185,7 +185,7 @@ Field names in messages come from the same i18n label used by the input, so the 
 ## 6. Key Screen Specs (UX)
 | Screen | Must have |
 |---|---|
-| Login | Email/phone + password; show/hide; "remember this device"; language toggle on the page; clear lockout message with countdown; MFA step |
+| Login | Email/phone + password; show/hide (sessions always persist until sign-out, so there is no "remember this device"); language toggle on the page; clear lockout message with countdown; MFA step |
 | Clinic onboarding wizard | Steps: clinic info → hours → chairs → dentists → procedures & prices (import from catalog with a bulk price editor) → done. Progress saved on each step. |
 | Calendar | See `06_MODULE_APPOINTMENTS.md` §9. Today button, date jump, dentist/chair filters with avatars, legend, keyboard navigation |
 | Quick book drawer | Patient typeahead → type → dentist (or any) → suggested slots (chips) → notes → confirm. Conflict message offers the next 3 free slots. |

@@ -109,8 +109,8 @@ Rule: a feature imports from `shared/` and `lib/`, never from another feature's 
 - Axios request interceptor: add `Authorization` and `X-Requested-With`.
 - Axios response interceptor:
   - any `401` → single-flight refresh (queue concurrent requests), then retry once. If another request or tab already renewed the token, retry with it without a new refresh;
-  - refresh answers `401`/`403` → the session is over: clear the token (all tabs) and let the route guards show the sign-in page with `?next=`. **No full page reload**;
-  - refresh fails for a temporary reason (offline, `429`, `5xx` during a redeploy) → retried twice with backoff, then the request fails but the user stays signed in.
+  - refresh answers `401` → the session is over (the only way the app signs a user out by itself): clear the token (all tabs) and let the route guards show the sign-in page with `?next=`. **No full page reload**;
+  - refresh fails for a temporary reason (offline, `429`, `5xx` during a redeploy) → retried twice with backoff, then the request fails but the user stays signed in. A request that still gets `401` after a successful renewal just fails; it never signs out.
 - The interceptor normalises errors to an `ApiError { code, message, details, status }`. `getErrorMessage(err, t)` translates `errors.<code>`.
 - Multi-tab: a BroadcastChannel `auth` syncs logout and refreshed tokens.
 - Clinic switcher: `POST /auth/select-clinic` → new token → `queryClient.clear()` → navigate to `/clinic/dashboard`.

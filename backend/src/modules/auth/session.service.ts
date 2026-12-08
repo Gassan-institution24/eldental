@@ -2,7 +2,6 @@ import { randomUUID } from 'node:crypto';
 import { Types } from 'mongoose';
 import { env } from '@/config/env';
 import { requestContext } from '@/core/context/requestContext';
-import { recordAudit } from '@/core/audit/audit.service';
 import { signAccessToken, type AccessClaims } from '@/core/auth/token.service';
 import { ApiError } from '@/core/http/ApiError';
 import { getPermVersion } from '@/core/rbac/permission.service';
@@ -46,10 +45,11 @@ export async function accessTokenFor(user: Pick<UserDoc, '_id' | 'kind'>, ctx: {
 
 export type IssuedRefresh = { raw: string; expiresAt: Date; remember: boolean };
 
-/** Creates a new refresh token (optionally in an existing rotation family). */
+/** Creates the refresh token of a new session (the family groups it for sign-out). */
 export async function createRefreshToken(userId: Types.ObjectId | string, opts: { clinicId?: string; patientId?: string; familyId?: string; remember: boolean; impersonatorUserId?: string }): Promise<IssuedRefresh> {
   const raw = randomToken(32);
-  const expiresAt = new Date(Date.now() + (opts.remember ? env.JWT_REFRESH_TTL_DAYS : 1) * 86_400_000);
+  // Every session persists until sign-out: "remember this device" no longer shortens it.
+  const expiresAt = new Date(Date.now() + env.JWT_REFRESH_TTL_DAYS * 86_400_000);
   const ctx = requestContext.get();
   await RefreshTokenModel.create({
     userId,
@@ -57,63 +57,44 @@ export async function createRefreshToken(userId: Types.ObjectId | string, opts: 
     patientId: opts.patientId,
     tokenHash: sha256(raw),
     familyId: opts.familyId ?? randomUUID(),
-    remember: opts.remember,
+    remember: true,
     impersonatorUserId: opts.impersonatorUserId,
     sessionId: ctx?.sessionId,
     expiresAt,
     userAgent: ctx?.userAgent,
     ip: ctx?.ip,
   });
-  return { raw, expiresAt, remember: opts.remember };
+  return { raw, expiresAt, remember: true };
 }
 
 /**
- * A token rotated this recently may still arrive from a parallel request (two tabs, a reload while
- * a refresh is in flight). Within this window it gets a sibling token instead of being treated as
- * theft, as long as the session itself is still live (11 §1).
+ * Renews a session (11 §1). The refresh token stays the same and its expiry slides forward, so
+ * a session lasts until the user signs out, is signed out on purpose (password change, sign out
+ * everywhere, access removed), or doesn't use it for JWT_REFRESH_TTL_DAYS. There is no rotation:
+ * parallel tabs, reloads and replies the browser never received can't end a session.
  */
-export const REFRESH_REUSE_GRACE_MS = 30_000;
-
-type TokenDoc = InstanceType<typeof RefreshTokenModel>;
-
-const familyOptsOf = (t: TokenDoc) => ({
-  clinicId: t.clinicId ? String(t.clinicId) : undefined,
-  patientId: t.patientId ? String(t.patientId) : undefined,
-  familyId: t.familyId,
-  remember: t.remember ?? true,
-  impersonatorUserId: t.impersonatorUserId ? String(t.impersonatorUserId) : undefined,
-});
-
-/** Rotated moments ago by a parallel request, and the session not logged out since. */
-async function withinGrace(t: TokenDoc): Promise<boolean> {
-  if (t.revokedReason !== 'rotated' || !t.revokedAt || Date.now() - t.revokedAt.getTime() > REFRESH_REUSE_GRACE_MS) return false;
-  return Boolean(await RefreshTokenModel.exists({ familyId: t.familyId, revokedAt: null, expiresAt: { $gt: new Date() } }));
-}
-
-/** Rotation with reuse detection (11 §1): presenting a rotated token revokes the whole family. */
-export async function rotateRefreshToken(raw: string): Promise<{ refresh: IssuedRefresh; token: TokenDoc }> {
-  const hash = sha256(raw);
-  const current = await RefreshTokenModel.findOne({ tokenHash: hash });
+export async function renewRefreshToken(raw: string): Promise<{ refresh: IssuedRefresh; token: TokenDoc }> {
+  const current = await RefreshTokenModel.findOne({ tokenHash: sha256(raw) });
   if (!current) throw ApiError.unauthenticated('SESSION_REVOKED', 'Unknown refresh token');
   if (current.revokedAt) {
-    if (await withinGrace(current)) return { refresh: await createRefreshToken(current.userId, familyOptsOf(current)), token: current };
-    await RefreshTokenModel.updateMany({ familyId: current.familyId, revokedAt: null }, { $set: { revokedAt: new Date(), revokedReason: 'reuse_detected' } });
-    await recordAudit({ action: 'logout', entity: 'session', entityId: current.familyId, summary: 'refresh_token_reuse_detected', actorUserId: current.userId, clinicId: current.clinicId ? String(current.clinicId) : null });
-    throw ApiError.unauthenticated('SESSION_REVOKED', 'Refresh token reuse detected');
+    // A token the old rotating scheme replaced, still held by a browser whose session is live:
+    // take it back into use instead of signing the user out.
+    const live =
+      current.revokedReason === 'rotated' &&
+      (await RefreshTokenModel.exists({ familyId: current.familyId, revokedAt: null, expiresAt: { $gt: new Date() } }));
+    if (!live) throw ApiError.unauthenticated('SESSION_REVOKED', 'Session ended');
+  } else if (current.expiresAt.getTime() < Date.now()) {
+    throw ApiError.unauthenticated('SESSION_REVOKED', 'Refresh token expired');
   }
-  if (current.expiresAt.getTime() < Date.now()) throw ApiError.unauthenticated('SESSION_REVOKED', 'Refresh token expired');
-  const next = await createRefreshToken(current.userId, familyOptsOf(current));
-  // Conditional update so two parallel refreshes can't both rotate it.
-  const res = await RefreshTokenModel.updateOne({ _id: current._id, revokedAt: null }, { $set: { revokedAt: new Date(), revokedReason: 'rotated', replacedByHash: sha256(next.raw), lastUsedAt: new Date() } });
-  if (res.modifiedCount === 0) {
-    // Lost the race to a parallel refresh: fine if that one rotated it (same session), not after a logout.
-    const latest = await RefreshTokenModel.findById(current._id);
-    if (latest && (await withinGrace(latest))) return { refresh: next, token: current };
-    await RefreshTokenModel.deleteOne({ tokenHash: sha256(next.raw) });
-    throw ApiError.unauthenticated('SESSION_REVOKED', 'Refresh token already used');
-  }
-  return { refresh: next, token: current };
+  const expiresAt = new Date(Date.now() + env.JWT_REFRESH_TTL_DAYS * 86_400_000);
+  await RefreshTokenModel.updateOne(
+    { _id: current._id },
+    { $set: { expiresAt, remember: true, lastUsedAt: new Date() }, $unset: { revokedAt: 1, revokedReason: 1, replacedByHash: 1 } },
+  );
+  return { refresh: { raw, expiresAt, remember: true }, token: current };
 }
+
+type TokenDoc = InstanceType<typeof RefreshTokenModel>;
 
 export async function revokeFamilyByRaw(raw: string | undefined): Promise<void> {
   if (!raw) return;

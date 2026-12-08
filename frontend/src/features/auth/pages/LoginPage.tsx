@@ -6,7 +6,6 @@ import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-d
 import { isApiError } from '@/lib/api/apiError';
 import { track } from '@/lib/telemetry';
 import { Form } from '@/shared/form/Form';
-import { RHFCheckbox } from '@/shared/form/RHFInputs';
 import { RHFPasswordField } from '@/shared/form/RHFPasswordField';
 import { RHFTextField } from '@/shared/form/RHFTextField';
 import { useAppForm } from '@/shared/form/useAppForm';
@@ -38,7 +37,7 @@ function useCountdown(seconds: number | null) {
   return left;
 }
 
-/** Email/phone + password, show/hide, remember device, lockout countdown, MFA step (16 §6). */
+/** Email/phone + password, show/hide, lockout countdown, MFA step (16 §6). Sessions last until sign-out. */
 export function LoginPage() {
   const { t } = useTranslation('auth');
   const navigate = useNavigate();
@@ -105,8 +104,7 @@ export function LoginPage() {
             inputProps={{ dir: 'ltr', inputMode: 'email' }}
           />
           <RHFPasswordField name="password" label={t('login.password')} required />
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <RHFCheckbox name="remember" label={t('login.remember')} />
+          <Stack direction="row" justifyContent="flex-end" alignItems="center">
             <Link component={RouterLink} to="/forgot-password" variant="body2">
               {t('login.forgot')}
             </Link>
