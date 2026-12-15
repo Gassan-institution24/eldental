@@ -26,7 +26,8 @@
 |---|---|
 | Primary | Indigo `#4F46E5` (light) / `#8B87FF` (dark), with a full 50–900 scale |
 | Secondary | Cyan `#06B6D4` (light) / `#22D3EE` (dark) |
-| Brand gradient | `linear-gradient(135deg, #4F46E5, #7C3AED 55%, #06B6D4)` for primary buttons, the logo mark, highlights |
+| Brand gradient | `linear-gradient(135deg, #4F46E5, #7C3AED 55%, #06B6D4)` for primary buttons, highlights |
+| Logo | The smart tooth that turns into "Dentrue" (`shared/components/Brand.tsx`, files in `shared/assets/brand/`). It moves everywhere; a still version is used for `prefers-reduced-motion`. The name is in Latin letters in both languages |
 | Sidebar | Deep navy gradient `#0B1020 → #111936` in both modes, white text, gradient pill for the active item |
 | Semantic | success `#10B981`, warning `#F59E0B`, error `#EF4444`, info `#0EA5E9` |
 | Neutrals | background `#F5F6FB` (light) / `#0A0F1E` (dark); paper `#FFFFFF` / `#11172B` |

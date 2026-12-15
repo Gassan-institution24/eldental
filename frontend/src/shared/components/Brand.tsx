@@ -1,75 +1,93 @@
-import { Box, Typography, type BoxProps, type TypographyProps } from '@mui/material';
-import { useId } from 'react';
+import { Box, Typography, useTheme, type BoxProps, type TypographyProps } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router-dom';
 import { brand } from '@/theme/tokens';
 
-/** The Dentrue mark: a stylised tooth on the brand gradient. */
-export function LogoMark({ size = 36 }: { size?: number }) {
-  const id = useId().replace(/:/g, '');
+const asset = (file: URL) => file.href;
+
+/**
+ * The smart-tooth logo (16_UX_UI_AND_VALIDATION.md §2). The files animate themselves, so they
+ * work in a plain <img> under the page CSP. `ltr`/`rtl` start the tooth on the reading side.
+ */
+const LOGO = {
+  light: {
+    ltr: asset(new URL('../assets/brand/logo-moving-light-ltr.svg', import.meta.url)),
+    rtl: asset(new URL('../assets/brand/logo-moving-light-rtl.svg', import.meta.url)),
+    still: asset(new URL('../assets/brand/logo-still-light.svg', import.meta.url)),
+  },
+  dark: {
+    ltr: asset(new URL('../assets/brand/logo-moving-dark-ltr.svg', import.meta.url)),
+    rtl: asset(new URL('../assets/brand/logo-moving-dark-rtl.svg', import.meta.url)),
+    still: asset(new URL('../assets/brand/logo-still-dark.svg', import.meta.url)),
+  },
+  color: {
+    ltr: asset(new URL('../assets/brand/logo-moving-color-ltr.svg', import.meta.url)),
+    rtl: asset(new URL('../assets/brand/logo-moving-color-rtl.svg', import.meta.url)),
+    still: asset(new URL('../assets/brand/logo-still-color.svg', import.meta.url)),
+  },
+} as const;
+const MARK = asset(new URL('../assets/brand/mark-moving.svg', import.meta.url));
+const MARK_STILL = asset(new URL('../assets/brand/mark-still.svg', import.meta.url));
+/** Width / height of the logo files. */
+const LOGO_RATIO = 1159 / 404;
+
+type MovingImageProps = { src: string; still: string; alt: string; width: number; height: number };
+
+/** An animated image that stays still for people who ask their device for less motion. */
+function MovingImage({ src, still, alt, width, height }: MovingImageProps) {
   return (
-    <Box
-      component="svg"
-      viewBox="0 0 48 48"
-      width={size}
-      height={size}
-      aria-hidden
-      sx={{ flexShrink: 0, display: 'block' }}
-    >
-      <defs>
-        <linearGradient id={`g${id}`} x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={brand.indigo} />
-          <stop offset=".55" stopColor={brand.violet} />
-          <stop offset="1" stopColor={brand.cyan} />
-        </linearGradient>
-      </defs>
-      <rect width="48" height="48" rx="14" fill={`url(#g${id})`} />
-      <path
-        d="M17 12.5c-4.4 0-7 3.4-7 8.1 0 6.1 3.2 9.6 4.7 15.8.8 3.4 4.2 3.4 5 0l1.5-6.1c.6-2.3 2.9-2.3 3.5 0l1.5 6.1c.8 3.4 4.2 3.4 5 0 1.5-6.2 4.8-9.7 4.8-15.8 0-4.7-2.6-8.1-7-8.1-3.2 0-4.9 1.6-7 1.6s-3.8-1.6-7-1.6z"
-        fill="#fff"
-      />
-      <path
-        d="M30.5 17.5c1.6.5 2.6 1.9 2.6 3.7"
-        stroke={brand.violet}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        fill="none"
-        opacity=".55"
-      />
+    <Box component="picture" sx={{ display: 'block', flexShrink: 0, lineHeight: 0 }}>
+      <source media="(prefers-reduced-motion: reduce)" srcSet={still} />
+      <img src={src} alt={alt} width={width} height={height} style={{ display: 'block' }} />
     </Box>
   );
 }
 
-type LogoProps = { to?: string; subtitle?: string; size?: number; light?: boolean };
-
-/** Logo mark + word mark, optionally linking home. */
-export function Logo({ to, subtitle, size = 36, light }: LogoProps) {
+/** The tooth alone, for narrow places such as the collapsed sidebar. */
+export function LogoMark({ size = 36 }: { size?: number }) {
   const { t } = useTranslation();
+  return (
+    <MovingImage src={MARK} still={MARK_STILL} alt={t('appName')} width={size} height={size} />
+  );
+}
+
+type LogoProps = {
+  to?: string;
+  subtitle?: string;
+  size?: number;
+  /** On a dark surface, whatever the theme. */
+  light?: boolean;
+  /** On a coloured surface: the whole name is white. */
+  onColor?: boolean;
+};
+
+/** The moving logo: the tooth wakes up and turns into the name. Optionally links home. */
+export function Logo({ to, subtitle, size = 36, light, onColor }: LogoProps) {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const onDark = light || onColor;
+  const files = LOGO[onColor ? 'color' : light || theme.palette.mode === 'dark' ? 'dark' : 'light'];
+  const height = Math.round(size * 1.15);
   const content = (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5, minWidth: 0 }}>
-      <LogoMark size={size} />
-      <Box sx={{ minWidth: 0 }}>
+    <Box sx={{ minWidth: 0 }}>
+      <MovingImage
+        src={theme.direction === 'rtl' ? files.rtl : files.ltr}
+        still={files.still}
+        alt={t('appName')}
+        width={Math.round(height * LOGO_RATIO)}
+        height={height}
+      />
+      {subtitle && (
         <Typography
-          fontWeight={800}
-          fontSize={size * 0.5}
-          lineHeight={1.1}
+          variant="caption"
           noWrap
-          sx={{ color: light ? '#fff' : 'text.primary', letterSpacing: '-0.01em' }}
+          display="block"
+          dir="auto"
+          sx={{ color: onDark ? 'rgba(255,255,255,.7)' : 'text.secondary', lineHeight: 1.4 }}
         >
-          {t('appName')}
+          {subtitle}
         </Typography>
-        {subtitle && (
-          <Typography
-            variant="caption"
-            noWrap
-            display="block"
-            dir="auto"
-            sx={{ color: light ? 'rgba(255,255,255,.6)' : 'text.secondary' }}
-          >
-            {subtitle}
-          </Typography>
-        )}
-      </Box>
+      )}
     </Box>
   );
   if (!to) return content;
@@ -77,7 +95,7 @@ export function Logo({ to, subtitle, size = 36, light }: LogoProps) {
     <Box
       component={RouterLink}
       to={to}
-      sx={{ textDecoration: 'none', color: 'inherit', display: 'inline-flex' }}
+      sx={{ textDecoration: 'none', color: 'inherit', display: 'inline-flex', minWidth: 0 }}
       aria-label={t('appName')}
     >
       {content}

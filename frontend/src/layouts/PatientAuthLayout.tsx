@@ -76,7 +76,7 @@ export function PatientAuthLayout() {
         />
         <Container maxWidth="md" sx={{ position: 'relative' }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Logo to="/patients" subtitle={t('brand')} size={36} light />
+            <Logo to="/patients" subtitle={t('brand')} size={36} onColor />
             <Stack
               direction="row"
               spacing={1}
